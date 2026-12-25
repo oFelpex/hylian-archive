@@ -1,0 +1,100 @@
+# Hylian Archive
+
+[English](README.md) | [Português (BR)](README.pt-BR.md)
+
+Um compêndio web de *The Legend of Zelda: Breath of the Wild* e *Tears of the Kingdom*, com fotos, dicas, localização e um mapa interativo para cada criatura, monstro, material, equipamento e tesouro.
+
+> 🚧 Em desenvolvimento, feito como projeto de estudo.
+
+## Seções
+
+| Jogo | Seção | Rota |
+|---|---|---|
+| Breath of the Wild | Sheikah Slate | `/botw` |
+| Tears of the Kingdom | Purah Pad | `/totk` |
+
+## Tecnologias
+
+- **Front-end:** Angular + TypeScript
+- **Back-end:** ASP.NET Core Web API (C#)
+- **Banco de dados:** EF Core + SQLite (PostgreSQL depois)
+- **Mapa:** Leaflet com `CRS.Simple`
+
+## Estrutura do repositório
+
+```
+hylian-archive/
+├── frontend/   App Angular
+├── backend/    ASP.NET Core Web API
+├── data/       Arquivos JSON de seed
+└── docs/       Diagramas (.drawio)
+```
+
+## Modelo de dados
+
+```mermaid
+erDiagram
+    GAME ||--o{ ENTRY : "tem"
+    CATEGORY ||--o{ ENTRY : "agrupa"
+    GAME ||--o{ REGION : "tem"
+    ENTRY ||--o{ ENTRY_LOCATION : "aparece em"
+    REGION ||--o{ ENTRY_LOCATION : "contém"
+    ENTRY ||--o{ ENTRY_DROP : "dropa"
+    ENTRY ||--o{ ENTRY_DROP : "é dropado por"
+
+    GAME {
+        int Id PK
+        string Slug "botw ou totk"
+        string Name
+    }
+    CATEGORY {
+        int Id PK
+        string Name "Creatures, Monsters, Materials, Equipment, Treasure"
+    }
+    ENTRY {
+        int Id PK
+        int GameId FK
+        int CategoryId FK
+        int Number
+        string Name
+        string Description
+        string ImgUrl
+    }
+    REGION {
+        int Id PK
+        int GameId FK
+        string Name "Hebra, Necluda, Akkala..."
+    }
+    ENTRY_LOCATION {
+        int Id PK
+        int EntryId FK
+        int RegionId FK
+        int Layer "0 Céu, 1 Superfície, 2 Profundezas"
+        double X "coordenada no mapa"
+        double Y "coordenada no mapa"
+    }
+    ENTRY_DROP {
+        int EntryId PK, FK "o monstro"
+        int MaterialId PK, FK "o material (também uma Entry)"
+    }
+```
+
+- **EntryLocation** é a ligação muitos-para-muitos entre `Entry` e `Region`, com dados próprios: coordenadas no mapa e camada.
+- **EntryDrop** liga uma `Entry` a outra `Entry` (monstro → material), com chave primária composta.
+
+O diagrama editável está em [`docs/Hylian_Archive.drawio`](docs/Hylian_Archive.drawio).
+
+## Como começar
+
+Requisitos: Git, Node.js LTS, Angular CLI e .NET SDK LTS.
+
+```bash
+git clone https://github.com/<seu-usuario>/hylian-archive.git
+cd hylian-archive
+```
+
+As instruções para rodar a API e o front-end serão adicionadas conforme cada parte for construída.
+
+## Aviso legal
+
+Hylian Archive é um projeto de fã, sem afiliação ou endosso da Nintendo. *The Legend of Zelda* e todos os nomes relacionados são marcas registradas da Nintendo.
