@@ -1,0 +1,9 @@
+GET http://localhost:5080/openapi/v1.json
+Accept: application/json
+
+###
+
+GET http://localhost:5080/weatherforecast/
+Accept: application/json
+
+###
