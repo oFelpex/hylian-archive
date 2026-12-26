@@ -41,6 +41,7 @@ erDiagram
     REGION ||--o{ ENTRY_LOCATION : "contains"
     ENTRY ||--o{ ENTRY_DROP : "drops"
     ENTRY ||--o{ ENTRY_DROP : "is dropped by"
+    ENTRY ||--o{ ENTRY_TRANSLATION : "is translated by"
 
     GAME {
         int Id PK
@@ -73,6 +74,13 @@ erDiagram
         double X "map coords"
         double Y "map coords"
     }
+    ENTRY_TRANSLATION {
+        int Id PK
+        int EntryId FK
+        string Language "e.g. pt-BR, UQ (EntryId, Language)"
+        string Name
+        string Description
+    }
     ENTRY_DROP {
         int EntryId PK, FK "the monster"
         int MaterialId PK, FK "the material (also an Entry)"
@@ -81,6 +89,7 @@ erDiagram
 
 - **EntryLocation** is the many-to-many link between `Entry` and `Region`, with its own data: map coordinates and layer.
 - **EntryDrop** links an `Entry` to another `Entry` (monster → material), with a composite primary key.
+- **EntryTranslation** stores the translated name and description of an `Entry`, one row per language. If a translation is missing, the English text is used.
 
 The editable diagram is in [`docs/Hylian_Archive.drawio`](docs/Hylian_Archive.drawio).
 
