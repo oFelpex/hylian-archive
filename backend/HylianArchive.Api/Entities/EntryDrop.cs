@@ -5,6 +5,6 @@ public class EntryDrop
     public int EntryId { get; set; }
     public Entry? Entry { get; set; }
 
-    public int MaterialId { get; set; }
-    public Entry? Material { get; set; }
+    public int ItemId { get; set; }
+    public Item? Item { get; set; }
 }

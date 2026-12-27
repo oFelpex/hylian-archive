@@ -40,7 +40,10 @@ erDiagram
     ENTRY ||--o{ ENTRY_LOCATION : "aparece em"
     REGION ||--o{ ENTRY_LOCATION : "contém"
     ENTRY ||--o{ ENTRY_DROP : "dropa"
-    ENTRY ||--o{ ENTRY_DROP : "é dropado por"
+    ITEM ||--o{ ENTRY_DROP : "é dropado por"
+    ENTRY |o--o{ ITEM : "também é"
+    ENTRY ||--o{ ENTRY_REGION : "costuma aparecer em"
+    REGION ||--o{ ENTRY_REGION : "tem"
     ENTRY ||--o{ ENTRY_TRANSLATION : "é traduzida por"
 
     GAME {
@@ -83,12 +86,23 @@ erDiagram
     }
     ENTRY_DROP {
         int EntryId PK, FK "o monstro"
-        int MaterialId PK, FK "o material (também uma Entry)"
+        int ItemId PK, FK "o item dropado"
+    }
+    ITEM {
+        int Id PK
+        string Name
+        int EntryId FK "opcional: preenchido quando o item também é uma Entry"
+    }
+    ENTRY_REGION {
+        int EntryId PK, FK
+        int RegionId PK, FK "locais comuns, sem coordenadas"
     }
 ```
 
-- **EntryLocation** é a ligação muitos-para-muitos entre `Entry` e `Region`, com dados próprios: coordenadas no mapa e camada.
-- **EntryDrop** liga uma `Entry` a outra `Entry` (monstro → material), com chave primária composta.
+- **EntryRegion** lista as regiões onde uma `Entry` costuma aparecer (muitos-para-muitos, chave composta, sem coordenadas).
+- **EntryLocation** guarda os pinos exatos de uma `Entry` no mapa: região, coordenadas e camada.
+- **Item** é qualquer coisa que pode ser dropada. A maioria dos itens (como partes de monstro) não é entrada do compêndio, por isso o `EntryId` é opcional.
+- **EntryDrop** liga uma `Entry` (o monstro) a um `Item` (o que ele dropa), com chave primária composta.
 - **EntryTranslation** guarda o nome e a descrição traduzidos de uma `Entry`, uma linha por idioma. Se faltar a tradução, o texto em inglês é usado.
 
 O diagrama editável está em [`docs/Hylian_Archive.drawio`](docs/Hylian_Archive.drawio).

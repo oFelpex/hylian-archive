@@ -40,7 +40,10 @@ erDiagram
     ENTRY ||--o{ ENTRY_LOCATION : "appears in"
     REGION ||--o{ ENTRY_LOCATION : "contains"
     ENTRY ||--o{ ENTRY_DROP : "drops"
-    ENTRY ||--o{ ENTRY_DROP : "is dropped by"
+    ITEM ||--o{ ENTRY_DROP : "is dropped by"
+    ENTRY |o--o{ ITEM : "is also"
+    ENTRY ||--o{ ENTRY_REGION : "is commonly found in"
+    REGION ||--o{ ENTRY_REGION : "has"
     ENTRY ||--o{ ENTRY_TRANSLATION : "is translated by"
 
     GAME {
@@ -83,12 +86,23 @@ erDiagram
     }
     ENTRY_DROP {
         int EntryId PK, FK "the monster"
-        int MaterialId PK, FK "the material (also an Entry)"
+        int ItemId PK, FK "the dropped item"
+    }
+    ITEM {
+        int Id PK
+        string Name
+        int EntryId FK "nullable: set when the item is also an Entry"
+    }
+    ENTRY_REGION {
+        int EntryId PK, FK
+        int RegionId PK, FK "common locations, no coords"
     }
 ```
 
-- **EntryLocation** is the many-to-many link between `Entry` and `Region`, with its own data: map coordinates and layer.
-- **EntryDrop** links an `Entry` to another `Entry` (monster → material), with a composite primary key.
+- **EntryRegion** lists the regions where an `Entry` is commonly found (many-to-many, composite key, no coordinates).
+- **EntryLocation** stores exact map pins for an `Entry`: region, coordinates and layer.
+- **Item** is anything that can be dropped. Most items (like monster parts) are not compendium entries, so `EntryId` is optional.
+- **EntryDrop** links an `Entry` (the monster) to an `Item` (what it drops), with a composite primary key.
 - **EntryTranslation** stores the translated name and description of an `Entry`, one row per language. If a translation is missing, the English text is used.
 
 The editable diagram is in [`docs/Hylian_Archive.drawio`](docs/Hylian_Archive.drawio).
