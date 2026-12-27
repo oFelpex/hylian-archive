@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace HylianArchive.Api.Data.Migrations;
 
 [DbContext(typeof(HylianArchiveContext))]
-[Migration("20261227164436_InitialCreate")]
-partial class _20261227164436_InitialCreate
+[Migration("20261227194637_InitialCreate")]
+partial class _20261227194637_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -247,7 +247,7 @@ partial class _20261227164436_InitialCreate
                 b.HasOne("HylianArchive.Api.Entities.Item", "Item")
                     .WithMany("DroppedBy")
                     .HasForeignKey("ItemId")
-                    .OnDelete(DeleteBehavior.Restrict)
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.Navigation("Entry");

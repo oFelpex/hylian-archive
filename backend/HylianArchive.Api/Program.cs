@@ -6,6 +6,8 @@ builder.Services.AddSqlite<HylianArchiveContext>(connString);
 
 var app = builder.Build();
 
+await app.MigrateAndSeedAsync();
+
 app.MapGet("/", () => { });
 
 app.Run();

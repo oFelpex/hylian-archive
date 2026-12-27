@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace HylianArchive.Api.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261227164436_InitialCreate : Migration
+public partial class _20261227194637_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -202,7 +202,7 @@ public partial class _20261227164436_InitialCreate : Migration
                     column: x => x.ItemId,
                     principalTable: "Items",
                     principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
+                    onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateIndex(

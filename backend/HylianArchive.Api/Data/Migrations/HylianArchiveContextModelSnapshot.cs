@@ -14,7 +14,7 @@ partial class HylianArchiveContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261227164436_InitialCreate";
+    public override string LastMigrationId => "20261227194637_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -249,7 +249,7 @@ partial class HylianArchiveContextModelSnapshot : ModelSnapshot
                 b.HasOne("HylianArchive.Api.Entities.Item", "Item")
                     .WithMany("DroppedBy")
                     .HasForeignKey("ItemId")
-                    .OnDelete(DeleteBehavior.Restrict)
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.Navigation("Entry");
