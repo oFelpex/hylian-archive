@@ -39,3 +39,5 @@ app.UseCors();
 app.MapEntriesEndpoints();
 
 app.Run();
+
+public partial class Program;
