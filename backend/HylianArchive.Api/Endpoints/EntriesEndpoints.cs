@@ -6,6 +6,7 @@ namespace HylianArchive.Api.Endpoints;
 
 public static class EntriesEndpoints
 {
+    const string GetEntriesEndpointName = "GetEntries";
     const string GetEntryEndpointName = "GetEntry";
 
     public static RouteGroupBuilder MapEntriesEndpoints(this WebApplication app)
@@ -13,11 +14,21 @@ public static class EntriesEndpoints
         var group = app.MapGroup("/api/{game}/entries");
 
         // GET /api/botw/entries?lang=pt-BR
-        group.MapGet("/", async (string game, IEntryService service, string lang = "en") =>
-        {
-            var entries = await service.GetEntriesAsync(game, lang);
-            return entries is null ? Results.NotFound() : Results.Ok(entries);
-        });
+        group
+            .MapGet(
+                "/",
+                async Task<Results<Ok<PagedResult<EntrySummaryDto>>, NotFound>> (
+                    string game,
+                    [AsParameters] EntryQuery query,
+                    IEntryService service
+                ) =>
+                {
+                    var result = await service.GetEntriesAsync(game, query);
+                    return result is null ? TypedResults.NotFound() : TypedResults.Ok(result);
+                }
+            )
+            .WithName(GetEntriesEndpointName)
+            .WithSummary("List of entries;");
 
         // GET /api/botw/entries/1?lang=pt-BR
         group
@@ -35,7 +46,7 @@ public static class EntriesEndpoints
                 }
             )
             .WithName(GetEntryEndpointName)
-            .WithSummary("Details of a entry");
+            .WithSummary("Details of an entry");
 
         return group;
     }

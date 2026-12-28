@@ -4,6 +4,6 @@ namespace HylianArchive.Api.Services;
 
 public interface IEntryService
 {
-    Task<List<EntrySummaryDto>?> GetEntriesAsync(string gameSlug, string language);
+    Task<PagedResult<EntrySummaryDto>?> GetEntriesAsync(string gameSlug, EntryQuery query);
     Task<EntryDetailDto?> GetEntryAsync(string gameSlug, int id, string language);
 }

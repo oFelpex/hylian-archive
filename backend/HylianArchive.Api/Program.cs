@@ -19,7 +19,12 @@ builder.Services.AddSqlite<HylianArchiveContext>(connString);
 
 builder.Services.AddScoped<IEntryService, EntryService>();
 
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {
