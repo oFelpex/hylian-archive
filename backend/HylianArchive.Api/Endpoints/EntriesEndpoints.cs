@@ -1,4 +1,6 @@
+using HylianArchive.Api.Dtos;
 using HylianArchive.Api.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace HylianArchive.Api.Endpoints;
 
@@ -21,13 +23,19 @@ public static class EntriesEndpoints
         group
             .MapGet(
                 "/{id:int}",
-                async (string game, int id, IEntryService service, string lang = "en") =>
+                async Task<Results<Ok<EntryDetailDto>, NotFound>> (
+                    string game,
+                    int id,
+                    IEntryService service,
+                    string lang = "en"
+                ) =>
                 {
                     var entry = await service.GetEntryAsync(game, id, lang);
-                    return entry is null ? Results.NotFound() : Results.Ok(entry);
+                    return entry is null ? TypedResults.NotFound() : TypedResults.Ok(entry);
                 }
             )
-            .WithName(GetEntryEndpointName);
+            .WithName(GetEntryEndpointName)
+            .WithSummary("Details of a entry");
 
         return group;
     }
