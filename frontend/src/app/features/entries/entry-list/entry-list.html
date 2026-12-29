@@ -1,0 +1,10 @@
+@if (result(); as page) {
+  <p>{{ page.totalCount }} entries found</p>
+  <ul>
+    @for (entry of page.items; track entry.id) {
+      <li>#{{ entry.number }} {{ entry.name }} ({{ entry.category }})</li>
+    }
+  </ul>
+} @else {
+  <p>Loading...</p>
+}
